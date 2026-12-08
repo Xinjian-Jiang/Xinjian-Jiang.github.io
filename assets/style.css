@@ -1,0 +1,127 @@
+/* ===== 基础 ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+               Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #333;
+  background: #fff;
+}
+
+a { color: #2f6fb3; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== 顶部导航 ===== */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+.masthead-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-title { font-size: 1.15rem; font-weight: 700; color: #222; }
+.masthead nav a { margin-left: 20px; color: #555; font-size: 0.95rem; }
+.masthead nav a:hover { color: #2f6fb3; text-decoration: none; }
+
+/* ===== 两栏布局 ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* ===== 左侧栏 ===== */
+.sidebar {
+  flex: 0 0 240px;
+  position: sticky;
+  top: 90px;
+}
+.avatar {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.name { margin: 18px 0 4px; font-size: 1.35rem; }
+.name-cn { font-weight: 400; color: #666; font-size: 1.1rem; }
+.bio { margin: 0 0 14px; color: #666; font-size: 0.95rem; }
+.author-links { list-style: none; padding: 0; margin: 0; font-size: 0.92rem; }
+.author-links li { padding: 3px 0; }
+.author-links .label { display: inline-block; width: 26px; }
+
+/* ===== 主体内容 ===== */
+.content { flex: 1; min-width: 0; }
+.content h1 { margin-top: 0; font-size: 2rem; }
+.content h2 {
+  margin-top: 40px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 1.4rem;
+}
+.content h3 { margin: 24px 0 8px; font-size: 1.1rem; color: #555; }
+.content ul { padding-left: 20px; }
+.content li { margin-bottom: 6px; }
+
+.note { color: #777; font-size: 0.9rem; }
+
+/* 新闻 */
+.news { list-style: none; padding-left: 0 !important; }
+.news .date {
+  display: inline-block;
+  min-width: 82px;
+  font-weight: 600;
+  color: #888;
+}
+
+/* 论文 */
+.pubs li { margin-bottom: 16px; }
+.pub-title { font-weight: 600; }
+.pub-authors, .pub-venue, .pub-links { font-size: 0.93rem; }
+.pub-venue { font-style: italic; color: #555; }
+.pub-award { color: #c0392b; font-weight: 600; font-size: 0.93rem; }
+.pub-links a { margin-right: 4px; }
+
+/* ===== 页脚 ===== */
+.footer {
+  border-top: 1px solid #e5e5e5;
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* ===== 移动端：侧栏堆叠到上方 ===== */
+@media (max-width: 800px) {
+  .container { flex-direction: column; gap: 24px; padding-top: 24px; }
+  .sidebar { position: static; flex: none; width: 100%; text-align: center; }
+  .avatar { max-width: 150px; margin: 0 auto; }
+  .author-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+  .masthead nav a { margin: 0 12px 0 0; }
+}
+
+/* 教育经历 */
+.edu { list-style: none; padding-left: 0 !important; }
+.edu li { margin-bottom: 14px; }
+.edu-head { display: flex; justify-content: space-between; gap: 12px; }
+.edu-time { color: #888; font-size: 0.93rem; white-space: nowrap; }
+.edu-sub { color: #777; font-size: 0.9rem; }
